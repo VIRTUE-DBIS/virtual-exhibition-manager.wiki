@@ -21,6 +21,6 @@ Alternatively, you can self-sign a certificate using the following steps:
 ```bash
 openssl req -newkey rsa:2048 -x509 -keyout cakey.pem -out cacert.pem -days 3650 
 openssl pkcs12 -export -in cacert.pem -inkey cakey.pem -out identity.p12 -name "mykey"
-keytool -importkeystore -destkeystore keystore.jds -deststorepass password -srckeystore identity.p12 -srcstoretype PKCS12 -srcstorepass password
+keytool -importkeystore -destkeystore keystore.jks -deststorepass password -srckeystore identity.p12 -srcstoretype PKCS12 -srcstorepass password
 ```
 using the same password along the way, you now have a `keystore.jks` file you can use
